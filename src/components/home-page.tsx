@@ -15,6 +15,9 @@ import mooomentCardAsset from "@/assets/moooment-card.jpg.asset.json";
 import zeeworkCardAsset from "@/assets/zeework-card.jpg.asset.json";
 import cflBoxAsset from "@/assets/cfl-box.jpg.asset.json";
 
+// Restore switch: set to true to bring back everything below the hero.
+const SHOW_BELOW_FOLD: boolean = false;
+
 const services = [
   {
     title: "Brand Strategy",
@@ -49,7 +52,7 @@ export function HomePage() {
 
       <main>
         {/* Hero */}
-        <section className="grain relative overflow-hidden">
+        <section className="grain relative flex min-h-[calc(100svh_-_4rem)] flex-col justify-center overflow-hidden">
           <video
             src={heroVideoAsset.url}
             poster={heroTexture}
@@ -75,8 +78,8 @@ export function HomePage() {
             <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
               <p className="max-w-xl text-base text-muted-foreground sm:text-lg">
                 StartNow Creative is a full-stack social and content studio. We pair sharp brand
-                strategy with a 400-creator UGC network to build attention engines that
-                actually sell — not campaigns that just look nice in a deck.
+                strategy with a 400-creator UGC network to build attention engines that actually
+                sell — not campaigns that just look nice in a deck.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link
@@ -96,84 +99,110 @@ export function HomePage() {
           </div>
         </section>
 
-        <Marquee
-          items={[
-            "UGC at scale",
-            "Paid social",
-            "Brand strategy",
-            "Creator casting",
-            "Vertical video",
-            "Community",
-          ]}
-        />
-
-        <ShowcaseSection />
-
-        {/* Work carousel */}
-        <section id="work" className="border-t border-border bg-card py-24">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <h2 className="text-4xl sm:text-6xl">
-              Building <span className="text-acid">Global Brands</span>
-            </h2>
-          </div>
-          <div className="mt-12">
-            <WorkCarousel
-              cards={[
-                { brand: "ZeeWork", kind: "Marketplace launch", result: "Building a global marketplace for freelancers that reached $10,000 in revenue in the first 30 days", image: zeeworkCardAsset.url },
-                { brand: "U-Topia", kind: "Fintech brand build", result: "Building a leading global fintech that reached 5,000 pre-launch users", logo: utopiaLogoAsset.url },
-                { brand: "Moooment", kind: "Application suite", result: "Building their whole application suite to help provide therapy to those in need", image: mooomentCardAsset.url },
-                { brand: "CoFoundersLab", kind: "Platform growth", result: "Helping the site reach over 800,000 users on platform", image: cflBoxAsset.url },
-              ] as BrandCard[]}
-
+        {SHOW_BELOW_FOLD && (
+          <>
+            <Marquee
+              items={[
+                "UGC at scale",
+                "Paid social",
+                "Brand strategy",
+                "Creator casting",
+                "Vertical video",
+                "Community",
+              ]}
             />
-          </div>
-        </section>
 
-        {/* Services */}
-        <section className="border-t border-border py-24" id="services">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="font-display text-xs uppercase tracking-widest text-primary">
-                  What we do
-                </p>
-                <h2 className="mt-4 text-4xl sm:text-6xl">
-                  Six ways we
-                  <br />
-                  <span className="text-acid">buy attention back</span>
+            <ShowcaseSection />
+
+            {/* Work carousel */}
+            <section id="work" className="border-t border-border bg-card py-24">
+              <div className="mx-auto max-w-7xl px-5 sm:px-8">
+                <h2 className="text-4xl sm:text-6xl">
+                  Building <span className="text-acid">Global Brands</span>
                 </h2>
               </div>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 font-display text-sm uppercase text-primary hover:underline"
-              >
-                Talk to us <ArrowUpRight className="size-4" />
-              </Link>
-            </div>
+              <div className="mt-12">
+                <WorkCarousel
+                  cards={
+                    [
+                      {
+                        brand: "ZeeWork",
+                        kind: "Marketplace launch",
+                        result:
+                          "Building a global marketplace for freelancers that reached $10,000 in revenue in the first 30 days",
+                        image: zeeworkCardAsset.url,
+                      },
+                      {
+                        brand: "U-Topia",
+                        kind: "Fintech brand build",
+                        result:
+                          "Building a leading global fintech that reached 5,000 pre-launch users",
+                        logo: utopiaLogoAsset.url,
+                      },
+                      {
+                        brand: "Moooment",
+                        kind: "Application suite",
+                        result:
+                          "Building their whole application suite to help provide therapy to those in need",
+                        image: mooomentCardAsset.url,
+                      },
+                      {
+                        brand: "CoFoundersLab",
+                        kind: "Platform growth",
+                        result: "Helping the site reach over 800,000 users on platform",
+                        image: cflBoxAsset.url,
+                      },
+                    ] as BrandCard[]
+                  }
+                />
+              </div>
+            </section>
 
-            <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-              {services.map((service, i) => (
-                <div
-                  key={service.title}
-                  className="group bg-background p-8 transition-colors hover:bg-card"
-                >
-                  <span className="font-mono text-xs text-muted-foreground">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-6 text-2xl transition-colors group-hover:text-primary">
-                    {service.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-muted-foreground">{service.copy}</p>
+            {/* Services */}
+            <section className="border-t border-border py-24" id="services">
+              <div className="mx-auto max-w-7xl px-5 sm:px-8">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <p className="font-display text-xs uppercase tracking-widest text-primary">
+                      What we do
+                    </p>
+                    <h2 className="mt-4 text-4xl sm:text-6xl">
+                      Six ways we
+                      <br />
+                      <span className="text-acid">buy attention back</span>
+                    </h2>
+                  </div>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 font-display text-sm uppercase text-primary hover:underline"
+                  >
+                    Talk to us <ArrowUpRight className="size-4" />
+                  </Link>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
-
+                <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+                  {services.map((service, i) => (
+                    <div
+                      key={service.title}
+                      className="group bg-background p-8 transition-colors hover:bg-card"
+                    >
+                      <span className="font-mono text-xs text-muted-foreground">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="mt-6 text-2xl transition-colors group-hover:text-primary">
+                        {service.title}
+                      </h3>
+                      <p className="mt-3 text-sm text-muted-foreground">{service.copy}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          </>
+        )}
       </main>
 
-      <SiteFooter />
+      {SHOW_BELOW_FOLD && <SiteFooter />}
     </div>
   );
 }
